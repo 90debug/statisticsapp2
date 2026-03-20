@@ -1,9 +1,16 @@
 import { createClient } from '@supabase/supabase-js'
 
-const supabaseUrl  = import.meta.env.VITE_SUPABASE_URL
-const supabaseKey  = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabaseUrl  = import.meta.env.VITE_SUPABASE_URL  || ""
+const supabaseKey  = import.meta.env.VITE_SUPABASE_ANON_KEY || ""
 
-export const supabase = createClient(supabaseUrl, supabaseKey)
+if (!supabaseUrl || !supabaseKey) {
+  console.warn("⚠️ Supabase 환경변수가 설정되지 않았습니다. Vercel > Settings > Environment Variables를 확인하세요.")
+}
+
+export const supabase = createClient(
+  supabaseUrl || "https://placeholder.supabase.co",
+  supabaseKey || "placeholder"
+)
 
 /* ─────────────────────────────────────────────────────────────
    KV helpers  (replaces window.storage used in Claude artifact)
